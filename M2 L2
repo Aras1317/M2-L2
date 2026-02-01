@@ -1,0 +1,68 @@
+import discord
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+@bot.event
+async def on_ready():
+    print("Atık oyunu botu aktif!")
+
+@bot.command(name="atık")
+async def atık_oyunu(ctx):
+    print("atık oyunu başlatılıyor!")
+
+    await ctx.send(
+        "3 çöp kutusu görüyorsunuz.\n"
+        "Hangi çöp kutusunu seçmek istiyorsunuz?\n\n"
+        "1 Metal\n"
+        "2️ Pil\n"
+        "3️ Plastik\n\n"
+        "Bir numara yazın:"
+    )
+
+    def kontrol(m):
+        return m.author == ctx.author and m.channel == ctx.channel
+
+    mesaj = await bot.wait_for("message", check=kontrol)
+    doors = int(mesaj.content)
+
+         if doors == 1
+    if doors == 1:
+        await ctx.send(
+            "İlk çöp kutusunu açtığınızda arkasında "
+            "büyük bir **metaller için çöp kutusu** buldunuz.\n"
+            "Metal çöplerinizi oraya atınız!"
+        )
+
+         if doors == 2
+    elif doors == 2:
+        await ctx.send(
+            "İkinci çöp kutusunu açtığınızda arkasında "
+            "büyük bir **piller için çöp kutusu** buldunuz.\n"
+            "Pil çöplerinizi oraya atınız!"
+        )
+
+         if doors == 3
+    elif doors == 3:
+        await ctx.send(
+            "Üçüncü çöp kutusunu açtığınızda arkasında "
+            "büyük bir **plastikler için çöp kutusu** buldunuz.\n"
+            "Plastiklerinizi oraya atınız!"
+        )
+
+    else:
+        await ctx.send("Geçersiz seçim yaptınız!")
+
+        run("BOTUNUZUN TOKEN BURADA OLMALIDIR!")
+bot.run("BOT_TOKENİNİ_BURAYA_YAZ")
+
+
+
+
+
+
+
+
